@@ -3,10 +3,13 @@ package ec.udla.refugio.modelo;
 import java.time.LocalDate;
 
 /**
- * Gato del refugio. Es senior desde los 10 años (120 meses).
+ * Gato del refugio. Es senior desde los 10 años (120 meses). El criterio de
+ * tamaño no se usa con gatos.
  */
 public class Gato extends Animal {
     public static final int EDAD_SENIOR_MESES = 120;
+    /** Similitud de vivienda para un gato que necesita salir en un hogar sin patio. */
+    public static final double VIVIENDA_SIN_PATIO = 0.5;
 
     private boolean aptoSoloInterior;
 
@@ -30,6 +33,19 @@ public class Gato extends Animal {
     @Override
     public boolean requiereEspacioExterior() {
         return !aptoSoloInterior;
+    }
+
+    @Override
+    public double similitudVivienda(boolean hogarConPatio) {
+        if (!requiereEspacioExterior() || hogarConPatio) {
+            return 1.0;
+        }
+        return VIVIENDA_SIN_PATIO;
+    }
+
+    @Override
+    public double similitudTamano(Preferencia preferencia) {
+        return NO_APLICA;
     }
 
     @Override

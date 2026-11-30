@@ -2,6 +2,7 @@ package ec.udla.refugio.interfaz;
 
 import ec.udla.refugio.modelo.Animal;
 import ec.udla.refugio.modelo.EstadoAnimal;
+import ec.udla.refugio.modelo.Formato;
 import ec.udla.refugio.modelo.Perro;
 import ec.udla.refugio.modelo.Tamano;
 import ec.udla.refugio.registro.Refugio;
@@ -21,6 +22,7 @@ import java.util.ArrayList;
 
 /**
  * Pestaña 3 (Módulo 1): listado de animales y filtros con búsqueda secuencial.
+ * La columna de prioridad muestra el índice del Módulo 4.
  */
 public class PanelListadoAnimales extends JPanel implements ActionListener {
     private static final String TODOS = "Todos";
@@ -85,7 +87,7 @@ public class PanelListadoAnimales extends JPanel implements ActionListener {
         lblResultado = Componentes.etiqueta(this, "", 20, 88, 1150);
 
         String[] columnas = {"Id", "Nombre", "Especie", "Edad (meses)", "Tamaño", "Estado",
-                "Días en refugio", "Senior", "Devoluciones"};
+                "Días en refugio", "Senior", "Devoluciones", "Prioridad"};
         modelo = new DefaultTableModel(columnas, 0) {
             @Override
             public boolean isCellEditable(int fila, int columna) {
@@ -167,7 +169,8 @@ public class PanelListadoAnimales extends JPanel implements ActionListener {
                 senior = "Sí";
             }
             Object[] fila = {a.getId(), a.getNombre(), a.getEspecie(), a.getEdadMeses(), tamano, a.getEstado(),
-                    a.diasEnRefugio(hoy), senior, a.getNumDevoluciones()};
+                    a.diasEnRefugio(hoy), senior, a.getNumDevoluciones(),
+                    Formato.numero(ventana.getGestorPrioridad().calcularIndice(a, hoy), 3)};
             modelo.addRow(fila);
         }
     }

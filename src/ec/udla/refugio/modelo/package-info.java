@@ -1,7 +1,7 @@
 /**
- * Clases de dominio del diagrama UML (Figura 1): Animal (abstracta), Perro,
- * Gato, Temperamento, Adoptante, Preferencia, SolicitudAdopcion,
- * Compatibilidad y Visita (implementan Comparable), CambioFicha y las
- * enumeraciones del dominio.
+ * Clases de dominio: Animal (abstracta), Perro, Gato, Temperamento,
+ * CambioFicha, Adoptante, Preferencia, Compatibilidad (implementa Comparable),
+ * las enumeraciones EstadoAnimal, Tamano y Criterio, y Formato para mostrar
+ * números con coma decimal.
  */
 package ec.udla.refugio.modelo;

@@ -1,6 +1,5 @@
 /**
- * Lectura y escritura de archivos CSV (animales, adoptantes y mapa de
- * sectores).
- * Responsable: Esteban Chapaca.
+ * Lectura y escritura de los archivos CSV de animales y de adoptantes de
+ * ejemplo (ArchivoCSV). Responsable: Esteban Chapaca.
  */
 package ec.udla.refugio.persistencia;

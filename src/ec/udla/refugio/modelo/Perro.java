@@ -7,6 +7,8 @@ import java.time.LocalDate;
  */
 public class Perro extends Animal {
     public static final int EDAD_SENIOR_MESES = 84;
+    /** Similitud de vivienda para un perro que necesita espacio exterior en un hogar sin patio. */
+    public static final double VIVIENDA_SIN_PATIO = 0.3;
 
     private Tamano tamano;
     private boolean necesitaPaseosDiarios;
@@ -35,6 +37,29 @@ public class Perro extends Animal {
     @Override
     public boolean requiereEspacioExterior() {
         return tamano == Tamano.GRANDE || getTemperamento().getEnergia() >= 4;
+    }
+
+    @Override
+    public double similitudVivienda(boolean hogarConPatio) {
+        if (!requiereEspacioExterior() || hogarConPatio) {
+            return 1.0;
+        }
+        return VIVIENDA_SIN_PATIO;
+    }
+
+    /** 1 si el tamaño está entre los aceptados, 0,5 si es vecino de uno aceptado y 0 si no. */
+    @Override
+    public double similitudTamano(Preferencia preferencia) {
+        if (preferencia.aceptaTamano(tamano)) {
+            return 1.0;
+        }
+        Tamano[] tamanos = Tamano.values();
+        for (int i = 0; i < tamanos.length; i++) {
+            if (preferencia.aceptaTamano(tamanos[i]) && tamano.esVecino(tamanos[i])) {
+                return 0.5;
+            }
+        }
+        return 0.0;
     }
 
     @Override

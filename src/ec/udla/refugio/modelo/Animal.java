@@ -6,10 +6,12 @@ import java.time.temporal.ChronoUnit;
 
 /**
  * Ficha de un animal del refugio. Es abstracta porque algunas reglas cambian
- * según la especie (Perro o Gato): cuándo es senior y si necesita espacio
- * exterior.
+ * según la especie (Perro o Gato): cuándo es senior, si necesita espacio
+ * exterior y cómo se calculan los criterios de vivienda y tamaño.
  */
 public abstract class Animal {
+    /** Valor que devuelve un criterio que no aplica a la especie. */
+    public static final double NO_APLICA = -1;
     public static final int EDAD_MAXIMA_MESES = 300;
     public static final int LARGO_MAXIMO_NOMBRE = 30;
 
@@ -61,6 +63,12 @@ public abstract class Animal {
     public abstract boolean esSenior();
 
     public abstract boolean requiereEspacioExterior();
+
+    /** Similitud del criterio vivienda (0 a 1) según si el hogar tiene patio. */
+    public abstract double similitudVivienda(boolean hogarConPatio);
+
+    /** Similitud del criterio tamaño (0 a 1), o NO_APLICA si la especie no lo usa. */
+    public abstract double similitudTamano(Preferencia preferencia);
 
     /** Líneas de la ficha que solo tiene cada especie. */
     protected abstract String detalleEspecie();
