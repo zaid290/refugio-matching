@@ -1,1 +1,4 @@
-cedula;nombre;edad;correo;sector;tipo_vivienda;vivienda_permite_mascotas;tiene_patio;horas_fuera_de_casa;tiene_ninos;otras_mascotas;experiencia_previa;acepta_visitas;especies_aceptadas;edad_min_meses;edad_max_meses;tamanos_aceptados;energia_deseada;acepta_necesidades_especiales
+cedula;nombre;parroquia;tipo_vivienda;tiene_patio;horas_fuera;tiene_ninos;tiene_perros;tiene_gatos;experiencia_previa;acepta_perros;acepta_gatos;edad_min_meses;edad_max_meses;acepta_pequeno;acepta_mediano;acepta_grande;energia_deseada;acepta_necesidades_especiales;importancia_edad;importancia_tamano;importancia_energia;importancia_vivienda;importancia_convivencia;importancia_experiencia
+1700000019;María Fernanda Torres;Iñaquito;Departamento;no;8;no;no;si;no;si;si;12;60;si;si;no;3;no;4;3;4;4;3;2
+1700000027;Carlos Andrés Guamán;Calderón;Casa;si;6;si;no;no;si;si;no;24;120;no;si;si;4;no;3;3;5;4;4;1
+1700000035;Sofía Valentina Cevallos;Cumbayá;Casa;si;4;no;si;no;si;no;si;0;200;no;no;no;2;si;2;0;4;3;4;3
