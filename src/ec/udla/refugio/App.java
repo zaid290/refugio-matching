@@ -1,14 +1,21 @@
 package ec.udla.refugio;
 
+import ec.udla.refugio.interfaz.VentanaPrincipal;
+
 /**
- * Punto de entrada del sistema de recomendación y matching para la adopción
- * de mascotas en un refugio.
+ * Punto de entrada de Refugio Matching, sistema de recomendación y matching
+ * para la adopción de mascotas en un refugio de Quito.
  *
- * Progreso 1: estructura inicial del proyecto. La implementación de los
- * módulos se desarrolla en el Progreso 2.
+ * Progreso 2: Módulo 1 (registro de animales) y Módulo 3 (motor de
+ * recomendación, con el índice de prioridad del Módulo 4), con interfaz
+ * gráfica en Swing.
+ *
+ * Se ejecuta desde la carpeta del proyecto para que encuentre data/animales.csv
+ * y data/adoptantes.csv.
  */
 public class App {
     public static void main(String[] args) {
-        System.out.println("Refugio Matching - Programación III (UDLA)");
+        VentanaPrincipal ventana = new VentanaPrincipal();
+        ventana.setVisible(true);
     }
 }
