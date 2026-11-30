@@ -1,9 +1,12 @@
 package ec.udla.refugio.persistencia;
 
+import ec.udla.refugio.modelo.Adoptante;
 import ec.udla.refugio.modelo.Animal;
+import ec.udla.refugio.modelo.Criterio;
 import ec.udla.refugio.modelo.EstadoAnimal;
 import ec.udla.refugio.modelo.Gato;
 import ec.udla.refugio.modelo.Perro;
+import ec.udla.refugio.modelo.Preferencia;
 import ec.udla.refugio.modelo.Tamano;
 import ec.udla.refugio.modelo.Temperamento;
 
@@ -29,6 +32,7 @@ public class ArchivoCSV {
             + "necesidades_especiales;fecha_ingreso;estado;devoluciones;tamano;paseos_diarios;apto_solo_interior;"
             + "energia;ansiedad;sociable_ninos;sociable_perros;sociable_gatos";
     private static final int COLUMNAS_ANIMALES = 18;
+    private static final int COLUMNAS_ADOPTANTES = 25;
 
     private ArrayList<String> advertencias;
 
@@ -131,6 +135,52 @@ public class ArchivoCSV {
                 + SEPARADOR + siNo(a.getTemperamento().isSociableNinos())
                 + SEPARADOR + siNo(a.getTemperamento().isSociablePerros())
                 + SEPARADOR + siNo(a.getTemperamento().isSociableGatos());
+    }
+
+    /** Lee los adoptantes de ejemplo que se usan para probar las recomendaciones. */
+    public ArrayList<Adoptante> leerAdoptantes(String ruta) throws IOException {
+        ArrayList<Adoptante> adoptantes = new ArrayList<Adoptante>();
+        Path archivo = Paths.get(ruta);
+        if (!Files.exists(archivo)) {
+            advertencias.add("No se encontró " + ruta + ". No habrá adoptantes de ejemplo.");
+            return adoptantes;
+        }
+        BufferedReader lector = Files.newBufferedReader(archivo, StandardCharsets.UTF_8);
+        try {
+            String linea = lector.readLine();
+            int numero = 1;
+            linea = lector.readLine();
+            while (linea != null) {
+                numero++;
+                if (!linea.trim().isEmpty()) {
+                    try {
+                        adoptantes.add(leerAdoptante(linea));
+                    } catch (IllegalArgumentException e) {
+                        advertencias.add(ruta + ", línea " + numero + ": " + e.getMessage());
+                    }
+                }
+                linea = lector.readLine();
+            }
+        } finally {
+            lector.close();
+        }
+        return adoptantes;
+    }
+
+    private Adoptante leerAdoptante(String linea) {
+        String[] c = linea.split(SEPARADOR, -1);
+        if (c.length != COLUMNAS_ADOPTANTES) {
+            throw new IllegalArgumentException("tiene " + c.length + " columnas y se esperaban " + COLUMNAS_ADOPTANTES + ".");
+        }
+        int[] importancias = new int[Criterio.values().length];
+        for (int i = 0; i < importancias.length; i++) {
+            importancias[i] = leerEntero(c[19 + i], "importancia");
+        }
+        Preferencia preferencia = new Preferencia(leerSiNo(c[10]), leerSiNo(c[11]), leerEntero(c[12], "edad mínima"),
+                leerEntero(c[13], "edad máxima"), leerSiNo(c[14]), leerSiNo(c[15]), leerSiNo(c[16]),
+                leerEntero(c[17], "energía deseada"), leerSiNo(c[18]), importancias);
+        return new Adoptante(c[0], c[1], c[2], c[3], leerSiNo(c[4]), leerEntero(c[5], "horas fuera de casa"),
+                leerSiNo(c[6]), leerSiNo(c[7]), leerSiNo(c[8]), leerSiNo(c[9]), preferencia);
     }
 
     private int leerEntero(String texto, String campo) {
